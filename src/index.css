@@ -1,0 +1,382 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-sans text-neutral-900 bg-white;
+  }
+
+  /* Accessibility: visible focus states */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-gold-500 ring-offset-2 ring-offset-white;
+  }
+
+  /* Dark theme focus for admin */
+  .bg-neutral-950 *:focus-visible,
+  .bg-neutral-900 *:focus-visible {
+    @apply ring-offset-neutral-900;
+  }
+
+  /* Skip-to-content link */
+  .skip-link {
+    @apply absolute left-6 top-6 z-[200] px-4 py-2 bg-neutral-900 text-white rounded-lg text-sm font-medium;
+    transform: translateY(-150%);
+    transition: transform 0.2s ease-out;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* Screen reader only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection {
+    @apply bg-gold-500/20 text-neutral-900;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-neutral-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400;
+  }
+}
+
+@layer components {
+  /* Glass Effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+
+  .glass-dark {
+    @apply bg-neutral-900/80 backdrop-blur-md border border-neutral-700/30;
+  }
+
+  .glass-gold {
+    @apply bg-gradient-gold-subtle backdrop-blur-md border border-gold-500/20;
+  }
+
+  /* Premium Button Styles */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-4
+           bg-neutral-900 text-white font-medium tracking-wide
+           rounded-sm overflow-hidden
+           transition-all duration-500 ease-out
+           hover:bg-neutral-800 hover:shadow-soft-lg
+           active:scale-[0.98];
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-gold opacity-0 transition-opacity duration-500;
+  }
+
+  .btn-primary:hover::before {
+    @apply opacity-10;
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center px-8 py-4
+           bg-transparent text-neutral-900 font-medium tracking-wide
+           border border-neutral-900 rounded-sm
+           transition-all duration-500 ease-out
+           hover:bg-neutral-900 hover:text-white;
+  }
+
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center px-8 py-4
+           bg-gradient-gold text-white font-medium tracking-wide
+           rounded-sm overflow-hidden
+           transition-all duration-500 ease-out
+           hover:shadow-glow active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-transparent text-neutral-600 font-medium
+           transition-all duration-300 ease-out
+           hover:text-neutral-900 hover:bg-neutral-100;
+  }
+
+  /* Premium Card Styles */
+  .card {
+    @apply relative bg-white rounded-lg overflow-hidden
+           shadow-soft transition-all duration-500 ease-out
+           hover:shadow-soft-xl hover:-translate-y-1;
+  }
+
+  .card-glass {
+    @apply relative glass rounded-2xl overflow-hidden
+           transition-all duration-500 ease-out
+           hover:shadow-soft-lg;
+  }
+
+  .card-product {
+    @apply relative group bg-white rounded-xl overflow-hidden
+           shadow-soft-md transition-all duration-500 ease-out
+           hover:shadow-soft-xl hover:-translate-y-2;
+  }
+
+  /* Section Styles */
+  .section {
+    @apply relative py-24 md:py-32;
+  }
+
+  .section-dark {
+    @apply relative py-24 md:py-32 bg-neutral-900 text-white;
+  }
+
+  .section-beige {
+    @apply relative py-24 md:py-32 bg-beige-50;
+  }
+
+  /* Container */
+  .container-custom {
+    @apply max-w-[1440px] mx-auto px-6 md:px-8 lg:px-12;
+  }
+
+  /* Headings */
+  .heading-display {
+    @apply font-display font-semibold tracking-tight;
+  }
+
+  .heading-serif {
+    @apply font-serif font-medium tracking-tight;
+  }
+
+  /* Image Effects */
+  .img-zoom {
+    @apply transition-transform duration-700 ease-out;
+  }
+
+  .group:hover .img-zoom {
+    @apply scale-110;
+  }
+
+  /* Gradient Text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-gold;
+  }
+
+  /* Underline Animation */
+  .underline-animation {
+    @apply relative inline-block;
+  }
+
+  .underline-animation::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-gold-600
+           transition-all duration-500 ease-out;
+  }
+
+  .underline-animation:hover::after {
+    @apply w-full;
+  }
+
+  /* Floating Label Input */
+  .input-floating {
+    @apply w-full px-4 py-3 pt-6 pb-2
+           bg-white border border-neutral-200 rounded-sm
+           text-neutral-900 placeholder-transparent
+           focus:outline-none focus:border-neutral-900
+           focus:ring-1 focus:ring-neutral-900
+           transition-all duration-300;
+  }
+
+  .label-floating {
+    @apply absolute left-4 top-3 text-neutral-500 text-sm
+           transition-all duration-300 pointer-events-none
+           peer-placeholder-shown:top-4 peer-placeholder-shown:text-base
+           peer-focus:top-2 peer-focus:text-sm peer-focus:text-neutral-900;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-3 py-1
+           text-xs font-medium tracking-wide uppercase
+           rounded-full;
+  }
+
+  .badge-gold {
+    @apply badge bg-gold-500/10 text-gold-600 border border-gold-500/20;
+  }
+
+  .badge-dark {
+    @apply badge bg-neutral-900 text-white;
+  }
+
+  /* Horizontal Scroll */
+  .scroll-horizontal {
+    @apply flex overflow-x-auto gap-6 pb-4 -mx-6 px-6
+           snap-x snap-mandatory scrollbar-hide;
+  }
+
+  .scroll-horizontal::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-horizontal {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Decorative Elements */
+  .divider-gold {
+    @apply flex items-center gap-4;
+  }
+
+  .divider-gold::before,
+  .divider-gold::after {
+    content: '';
+    @apply flex-1 h-px bg-gradient-to-r from-transparent via-gold-500 to-transparent;
+  }
+
+  .ornament {
+    @apply text-gold-500;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar utility */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Smooth scroll snap */
+  .snap-center {
+    scroll-snap-align: center;
+  }
+
+  /* Text balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  /* Gradient mask */
+  .mask-gradient-fade {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+@layer utilities {
+  /* Luxury Keyframe Animations */
+  @keyframes slowZoom {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes modalSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(6px);
+      opacity: 0.3;
+    }
+  }
+}
+
+@layer utilities {
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .animate-modalSlideIn {
+    animation: modalSlideIn 0.3s ease-out forwards;
+  }
+}

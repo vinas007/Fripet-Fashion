@@ -1,0 +1,13 @@
+export { DesignManagerPage } from './DesignManagerPage';
+export { DesignFormPage } from './DesignFormPage';
+export { AdminAppointmentsPage } from './AdminAppointmentsPage';
+export { AdminMessagesPage } from './AdminMessagesPage';
+export { AdminCollectionsPage } from './AdminCollectionsPage';
+export { AdminClientsPage } from './AdminClientsPage';
+export { AdminHomepagePage } from './AdminHomepagePage';
+export { AdminAnalyticsPage } from './AdminAnalyticsPage';
+export { AdminSettingsPage } from './AdminSettingsPage';
+export { AdminBlogPage } from './AdminBlogPage';
+export { AdminTestimonialsPage } from './AdminTestimonialsPage';
+export { AdminSeoPage } from './AdminSeoPage';
+export { AdminSecurityPage } from './AdminSecurityPage';
